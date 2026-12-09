@@ -5,7 +5,9 @@ Online booking for a small clinic. Patients book a visit without an account and 
 Staff use a front desk day view. Times are shown in the clinic's time zone (Asia/Jerusalem); the week runs Sunday to Thursday.
 
 ## Screens (HashRouter)
-- `/` Home: heading "Book a visit at ...", the line "Hello 30-2" under it (bold, dark: the user chose this), service cards.
+- `/` Home: heading "Book a visit at ...", the line "Hello 30-2" under it (bold, dark: the user chose this), then
+  "Not sure which treatment you need?" (search by meaning: a short answer plus the 3 closest treatments it was written from;
+  falls back to word matching with a note when smart search is paused), then service cards.
 - `/book/:serviceId` Book: practitioner, day, time, patient details. Under the notes box an "Add an emoji" button
   opens a row of emoji buttons that insert into the note (the user asked for "smiley buttons"; placement was assumed).
 - `/booked` Confirmation with the manage link (shown once).
@@ -23,11 +25,15 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
 - `POST /api/appointments`, `GET /api/appointments/manage/{token}`, `POST .../cancel`, `POST .../reschedule`
 - `GET /api/staff/day?date`, `POST /api/staff/appointments/{id}/status`, `POST|DELETE /api/staff/time-off` (staff key)
 - `GET /api/stats/minutes?from=yyyy-mm-dd&days=7` (public, totals only; cancelled visits add no minutes)
+- `GET /api/treatments/search?question=` (public; 3 closest treatments by meaning + a short answer written from them;
+  `mode` "words" when Google is paused or unavailable). Table `service_chunks`: one vector per treatment (pgvector, 768).
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise)
 
 ## Decisions and conventions
 - Browser tab title comes from the app name in Settings, not from the page.
 - "Minutes" was read as booked visit minutes (the user asked for "a visual dashboard to the minutes").
+- "Treatments" in the search are the services in the database. Vectors are made when a treatment's name or description
+  changes, or on the first search after that, never on page load.
 - Charts are plain HTML/CSS (no chart library), one colour (brand teal) because there is one series.
 - Database over its monthly limit: DatabaseRestingMiddleware answers 503 `database_resting`; api.js fires an event
   and App shows the full-page "This app is resting and will be back soon." message.

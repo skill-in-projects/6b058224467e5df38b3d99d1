@@ -170,6 +170,10 @@ label.invalid input, label.invalid textarea { border-color: var(--danger); }
 .small { font-size: 0.85rem; }
 .error { color: var(--danger); }
 .success { color: var(--ok); font-weight: 600; }
+.treatment-search { margin: 1.5rem 0; }
+.treatment-search-form { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.treatment-search-form input { flex: 1 1 260px; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; }
+.treatment-answer { font-size: 1.05rem; line-height: 1.5; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
 .spinner { width: 28px; height: 28px; margin: 2rem auto; border: 3px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin 0.8s linear infinite; }
 .spinner.small { width: 18px; height: 18px; margin: auto 1rem; }
 @keyframes spin { to { transform: rotate(360deg); } }

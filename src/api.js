@@ -48,6 +48,7 @@ export const api = {
   reschedule: (token, startsAt) =>
     request(`/api/appointments/manage/${encodeURIComponent(token)}/reschedule`, { method: 'POST', body: { startsAt } }),
   minutes: (from, days = 7) => request(`/api/stats/minutes?${query({ from, days })}`),
+  searchTreatments: (question) => request(`/api/treatments/search?${query({ question })}`),
   staffDay: (key, date) => request(`/api/staff/day?${query({ date })}`, { staffKey: key }),
   staffStatus: (key, id, status, reason) =>
     request(`/api/staff/appointments/${id}/status`, { method: 'POST', body: { status, reason }, staffKey: key }),

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api } from '../api.js'
 import { formatDuration, formatPrice } from '../lib/format.js'
 import { useClinic } from '../clinicContext.js'
+import TreatmentSearch from '../components/TreatmentSearch.jsx'
 
 export default function Home() {
   const clinic = useClinic()
@@ -20,6 +21,8 @@ export default function Home() {
         <p className="hero-tagline">Hello 30-2</p>
         <p>Pick a service, choose a time that suits you, and get a confirmation straight away. No account needed.</p>
       </section>
+
+      <TreatmentSearch />
 
       {error && <p className="error">{error.message}</p>}
       {!services && !error && <div className="spinner" aria-label="Loading" />}
