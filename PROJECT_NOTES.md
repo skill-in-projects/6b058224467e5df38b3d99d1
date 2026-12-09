@@ -23,6 +23,7 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
 - `POST /api/appointments`, `GET /api/appointments/manage/{token}`, `POST .../cancel`, `POST .../reschedule`
 - `GET /api/staff/day?date`, `POST /api/staff/appointments/{id}/status`, `POST|DELETE /api/staff/time-off` (staff key)
 - `GET /api/stats/minutes?from=yyyy-mm-dd&days=7` (public, totals only; cancelled visits add no minutes)
+- `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise)
 
 ## Decisions and conventions
 - Browser tab title comes from the app name in Settings, not from the page.
