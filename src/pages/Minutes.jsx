@@ -4,6 +4,8 @@ import { addDays, formatDay, formatDuration } from '../lib/format.js'
 import { useClinic } from '../clinicContext.js'
 
 const TICK_STEPS = [15, 30, 60, 120, 180, 240, 360, 480, 720, 1440]
+const VISIT_STEPS = [1, 2, 5, 10, 25, 50, 100]
+const LINE_SERVICE = 'Vaccination'
 const number = new Intl.NumberFormat('en-GB')
 const visitsText = (n) => `${n} ${n === 1 ? 'visit' : 'visits'}`
 
@@ -13,9 +15,10 @@ function weekStart(isoDate) {
   return addDays(isoDate, -new Date(Date.UTC(y, m - 1, d)).getUTCDay())
 }
 
-/** Round axis steps (15, 30, 60... minutes), at most four of them above zero. */
-function axisTicks(maxValue) {
-  const step = TICK_STEPS.find((s) => maxValue / s <= 4) ?? Math.ceil(maxValue / 4 / 1440) * 1440
+/** Round axis steps (15, 30, 60... minutes, or whole visits), at most four of them above zero. */
+function axisTicks(maxValue, steps = TICK_STEPS) {
+  const biggest = steps[steps.length - 1]
+  const step = steps.find((s) => maxValue / s <= 4) ?? Math.ceil(maxValue / 4 / biggest) * biggest
   const top = Math.max(1, Math.ceil(maxValue / step)) * step
   const ticks = []
   for (let t = 0; t <= top; t += step) ticks.push(t)
@@ -42,6 +45,7 @@ export default function Minutes() {
   }, [from])
 
   const busiest = data?.days.reduce((best, d) => (d.minutes > best.minutes ? d : best), data.days[0])
+  const lineDays = data?.serviceDays?.find((s) => s.name === LINE_SERVICE)?.days
 
   return (
     <div className="page">
@@ -98,6 +102,13 @@ export default function Minutes() {
               <Bars rows={data.services} />
             </section>
           </div>
+
+          {lineDays && (
+            <section className="step">
+              <h2>{LINE_SERVICE} visits per day</h2>
+              <VisitsLine days={lineDays} today={clinic.today} />
+            </section>
+          )}
         </>
       )}
     </div>
@@ -128,16 +139,7 @@ function DayColumns({ days, today }) {
             ))}
           </div>
         </div>
-        <div className="mchart-x">
-          {days.map((d) => {
-            const [weekday, ...rest] = formatDay(d.date).split(' ')
-            return (
-              <span key={d.date} className={d.date === today ? 'today' : undefined}>
-                {weekday}<small>{rest.join(' ')}</small>
-              </span>
-            )
-          })}
-        </div>
+        <DayAxis days={days} today={today} />
       </div>
       <details className="chart-table">
         <summary>Show as a table</summary>
@@ -150,6 +152,70 @@ function DayColumns({ days, today }) {
           </tbody>
         </table>
         <MiniBars days={days} />
+      </details>
+    </>
+  )
+}
+
+function DayAxis({ days, today }) {
+  return (
+    <div className="mchart-x">
+      {days.map((d) => {
+        const [weekday, ...rest] = formatDay(d.date).split(' ')
+        return (
+          <span key={d.date} className={d.date === today ? 'today' : undefined}>
+            {weekday}<small>{rest.join(' ')}</small>
+          </span>
+        )
+      })}
+    </div>
+  )
+}
+
+/** One service's visits per day as a line graph, with the same days as a table under it. */
+function VisitsLine({ days, today }) {
+  const { top, ticks } = axisTicks(Math.max(...days.map((d) => d.visits)), VISIT_STEPS)
+  const total = days.reduce((sum, d) => sum + d.visits, 0)
+  // Each point sits in the middle of its day's column; the drawing box is 100 x 100 and stretches with the plot.
+  const points = days.map((d, i) => `${((i + 0.5) / days.length) * 100},${100 - (d.visits / top) * 100}`).join(' ')
+  return (
+    <>
+      {total === 0 && <p className="muted small">No visits of this kind are booked this week.</p>}
+      <div className="mchart">
+        <div className="mchart-plot">
+          {ticks.map((t) => (
+            <div key={t} className={`mchart-grid${t === 0 ? ' base' : ''}`} style={{ bottom: `${(t / top) * 100}%` }}>
+              <span>{number.format(t)}</span>
+            </div>
+          ))}
+          <svg className="mline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points={points} />
+          </svg>
+          <div className="mchart-cols">
+            {days.map((d) => (
+              <div key={d.date} className="mchart-col" tabIndex={0}
+                aria-label={`${formatDay(d.date, { long: true })}: ${visitsText(d.visits)}, ${d.minutes} minutes`}>
+                <div className="mline-dot" style={{ bottom: `${(d.visits / top) * 100}%` }} />
+                <div className="mchart-tip" role="tooltip">
+                  <strong>{visitsText(d.visits)}</strong>
+                  <span>{formatDay(d.date)} · {number.format(d.minutes)} min</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <DayAxis days={days} today={today} />
+      </div>
+      <details className="chart-table" open>
+        <summary>Show as a table</summary>
+        <table>
+          <thead><tr><th>Day</th><th>Visits</th><th>Minutes</th></tr></thead>
+          <tbody>
+            {days.map((d) => (
+              <tr key={d.date}><td>{formatDay(d.date, { long: true })}</td><td>{d.visits}</td><td>{number.format(d.minutes)}</td></tr>
+            ))}
+          </tbody>
+        </table>
       </details>
     </>
   )

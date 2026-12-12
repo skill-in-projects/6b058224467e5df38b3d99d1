@@ -137,6 +137,10 @@ label.invalid input, label.invalid textarea { border-color: var(--danger); }
 .mchart-x span { flex: 1; text-align: center; font-size: 0.8rem; color: var(--muted); }
 .mchart-x span.today { color: var(--ink); font-weight: 700; }
 .mchart-x small { display: block; font-size: 0.7rem; font-weight: 400; }
+/* Line graph in the same plot: a 2px line, and dots with a ring in the card colour so they stay clear on the line. */
+.mline { position: absolute; inset: 0 0 0 2.75rem; width: calc(100% - 2.75rem); height: 100%; overflow: visible; }
+.mline polyline { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mline-dot { position: absolute; left: 50%; width: 8px; height: 8px; box-sizing: content-box; transform: translate(-50%, 50%); background: var(--brand); border: 2px solid var(--card); border-radius: 50%; }
 
 .chart-table { margin-top: 0.9rem; font-size: 0.9rem; }
 .chart-table summary { cursor: pointer; color: var(--muted); }

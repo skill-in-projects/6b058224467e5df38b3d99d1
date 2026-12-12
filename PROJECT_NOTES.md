@@ -17,6 +17,9 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
 - `/minutes` Minutes dashboard: booked minutes for one week (Sunday start), with week arrows. Tiles (booked minutes,
   visits, average visit, busiest day), columns per day, bars per practitioner and per service, and a table view
   ("Show as a table") with a small bar chart of minutes per day under the table (the user asked for it there).
+  At the bottom, "Vaccination visits per day": a line graph of Vaccination visits for the week with its table open
+  under it (the user asked to "add a linear graph to the vaccination table"; no such table existed, so both were added
+  here as an assumption).
   Open without the staff key because it shows totals only (no patient details). Linked from the header.
 
 ## API
@@ -24,7 +27,8 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
 - `GET /api/availability/days`, `GET /api/availability`
 - `POST /api/appointments`, `GET /api/appointments/manage/{token}`, `POST .../cancel`, `POST .../reschedule`
 - `GET /api/staff/day?date`, `POST /api/staff/appointments/{id}/status`, `POST|DELETE /api/staff/time-off` (staff key)
-- `GET /api/stats/minutes?from=yyyy-mm-dd&days=7` (public, totals only; cancelled visits add no minutes)
+- `GET /api/stats/minutes?from=yyyy-mm-dd&days=7` (public, totals only; cancelled visits add no minutes;
+  `serviceDays` holds each service's own minutes and visits per day, used by the Vaccination line graph)
 - `GET /api/treatments/search?question=` (public; 3 closest treatments by meaning + a short answer written from them;
   `mode` "words" when Google is paused or unavailable). Table `service_chunks`: one vector per treatment (pgvector, 768).
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise)
