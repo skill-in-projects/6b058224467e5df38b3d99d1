@@ -206,7 +206,7 @@ function VisitsLine({ days, today }) {
         </div>
         <DayAxis days={days} today={today} />
       </div>
-      <details className="chart-table" open>
+      <details className="chart-table">
         <summary>Show as a table</summary>
         <table>
           <thead><tr><th>Day</th><th>Visits</th><th>Minutes</th></tr></thead>
