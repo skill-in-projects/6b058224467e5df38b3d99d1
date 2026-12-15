@@ -31,7 +31,7 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   `serviceDays` holds each service's own minutes and visits per day, used by the Vaccination line graph)
 - `GET /api/treatments/search?question=` (public; 3 closest treatments by meaning + a short answer written from them;
   `mode` "words" when Google is paused or unavailable). Table `service_chunks`: one vector per treatment (pgvector, 768).
-- `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise)
+- `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise; both answers include `databaseMs` and `checkedAt`)
 
 ## Decisions and conventions
 - Browser tab title comes from the app name in Settings, not from the page.
