@@ -64,6 +64,47 @@ export default function Staff() {
   )
 }
 
+/** The status page: is the app running, can it reach the database, and how many booking confirmations are waiting or failed. */
+export function StaffStatus() {
+  const [key, setKey] = useState(readKey)
+  const [status, setStatus] = useState(null)
+  const [error, setError] = useState(null)
+
+  const load = useCallback(() => {
+    if (!key) return
+    setError(null)
+    api.systemStatus(key).then(setStatus).catch((err) => {
+      if (err.code === 'bad_staff_key') {
+        try { sessionStorage.removeItem(KEY_STORE) } catch { /* private mode */ }
+        setKey('')
+      }
+      setError(err)
+    })
+  }, [key])
+
+  useEffect(load, [load])
+
+  if (!key) return <KeyForm error={error} onKey={(k) => { try { sessionStorage.setItem(KEY_STORE, k) } catch { /* private mode */ } setKey(k) }} />
+
+  return (
+    <div className="page">
+      <h1>Status</h1>
+      {error && <p className="error">{error.message}</p>}
+      {!status && !error && <div className="spinner" aria-label="Loading" />}
+      {status && (
+        <ul>
+          <li>The app: running</li>
+          <li>Database: {status.database.ok ? `answering (${status.database.ms} ms)` : 'not answering right now'}</li>
+          <li>Booking confirmations waiting: {status.jobs.queued}</li>
+          <li>Booking confirmations failed after five tries: {status.jobs.failed}</li>
+          <li>Checked: {new Date(status.checkedAt).toLocaleString()}</li>
+        </ul>
+      )}
+      <button type="button" onClick={load}>Check again</button>
+    </div>
+  )
+}
+
 function KeyForm({ error, onKey }) {
   const [value, setValue] = useState('')
   return (
