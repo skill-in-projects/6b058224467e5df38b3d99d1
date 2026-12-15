@@ -41,6 +41,9 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
 - Booking confirmations: each booking writes a job in the same transaction; a background worker claims jobs one at a
   time (SKIP LOCKED, 5 attempts, waits doubling from 30 s; then status failed, kept with its error) and saves a confirmation row keyed by the job id. No emails are sent; no screen shows
   them yet. Decided by the user (no RabbitMQ, PostgreSQL only).
+- Security: browsers may call the API only from localhost and the platform's app addresses; booking allows 5 requests
+  per visitor per 10 minutes (then a "wait 10 minutes" message on the Book page). Chosen by the assistant on the user's
+  "do it, whatever you think is best".
 - Charts are plain HTML/CSS (no chart library), one colour (brand teal) because there is one series.
 - Database over its monthly limit: DatabaseRestingMiddleware answers 503 `database_resting`; api.js fires an event
   and App shows the full-page "This app is resting and will be back soon." message.
