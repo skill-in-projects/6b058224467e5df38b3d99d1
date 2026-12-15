@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 
-const STATUS_LABEL = { queued: 'Waiting', done: 'Done', failed: 'Failed after 5 tries' }
+const STATUS_LABEL = {
+  queued: 'Waiting',
+  running: 'Running',
+  stuck: 'Stuck: taken back at the next try',
+  done: 'Done',
+  failed: 'Failed after 5 tries',
+}
 
 // Background work: each booking's confirmation job, with its status and retries. No patient details are shown.
 export default function Jobs() {
@@ -35,9 +41,9 @@ export default function Jobs() {
             {jobs.map((j) => (
               <tr key={j.id}>
                 <td>{j.id}</td>
-                <td>{STATUS_LABEL[j.status] ?? j.status}</td>
+                <td>{j.state === 'stuck' ? <strong>{STATUS_LABEL.stuck}</strong> : STATUS_LABEL[j.state] ?? j.state}</td>
                 <td>{j.attempts}</td>
-                <td>{j.status === 'queued' ? new Date(j.nextTry).toLocaleString() : '—'}</td>
+                <td>{j.state === 'queued' ? new Date(j.nextTry).toLocaleString() : '—'}</td>
                 <td>{j.lastError || '—'}</td>
               </tr>
             ))}

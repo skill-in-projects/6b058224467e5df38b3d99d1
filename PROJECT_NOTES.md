@@ -16,6 +16,7 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   The variable is not set in this workspace, so this page answers "The staff key is not set up on the server yet".
 - `/jobs` Booking confirmations: the 50 newest jobs with status, attempts, next try and last error. Open without the
   staff key and shows no patient details (the Appdome-style job tip, step 1; the user chose: failed jobs show only as failed with their error, no retry button).
+  Shows Running, or Stuck when a job's claim ran past 2 minutes. A job cut off counts its attempt; cut off on its 5th try it is failed.
 - `/minutes` Minutes dashboard: booked minutes for one week (Sunday start), with week arrows. Tiles (booked minutes,
   visits, average visit, busiest day), columns per day, bars per practitioner and per service, and a table view
   ("Show as a table") with a small bar chart of minutes per day under the table (the user asked for it there).
