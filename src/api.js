@@ -51,6 +51,7 @@ export const api = {
   searchTreatments: (question) => request(`/api/treatments/search?${query({ question })}`),
   staffDay: (key, date) => request(`/api/staff/day?${query({ date })}`, { staffKey: key }),
   jobs: () => request('/api/jobs'),
+  startStuckTest: () => request('/api/jobs/test-stuck', { method: 'POST' }),
   systemStatus: (key) => request('/api/staff/status', { staffKey: key }),
   staffStatus: (key, id, status, reason) =>
     request(`/api/staff/appointments/${id}/status`, { method: 'POST', body: { status, reason }, staffKey: key }),
