@@ -45,6 +45,8 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   allows 5 requests per visitor per 10 minutes (then a "wait 10 minutes" message on the Book page). Chosen by the
   assistant on the user's "do it, whatever you think is best". These numbers and the website list live in the app's
   settings file (sections Booking and AllowedWebsites), together with the clinic rules. Secrets stay out of it.
+- Appdome tip, step 1 (meaning search): the user chose to keep the treatment vectors in their own table (service_chunks),
+  not as a column on the services table.
 - Charts are plain HTML/CSS (no chart library), one colour (brand teal) because there is one series.
 - Database over its monthly limit: DatabaseRestingMiddleware answers 503 `database_resting`; api.js fires an event
   and App shows the full-page "This app is resting and will be back soon." message.
