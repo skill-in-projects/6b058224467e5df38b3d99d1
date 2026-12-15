@@ -39,7 +39,7 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
 - "Treatments" in the search are the services in the database. Vectors are made when a treatment's name or description
   changes, or on the first search after that, never on page load.
 - Booking confirmations: each booking writes a job in the same transaction; a background worker claims jobs one at a
-  time (SKIP LOCKED, 3 attempts) and saves a confirmation row keyed by the job id. No emails are sent; no screen shows
+  time (SKIP LOCKED, 5 attempts, waits doubling from 30 s; then status failed, kept with its error) and saves a confirmation row keyed by the job id. No emails are sent; no screen shows
   them yet. Decided by the user (no RabbitMQ, PostgreSQL only).
 - Charts are plain HTML/CSS (no chart library), one colour (brand teal) because there is one series.
 - Database over its monthly limit: DatabaseRestingMiddleware answers 503 `database_resting`; api.js fires an event
