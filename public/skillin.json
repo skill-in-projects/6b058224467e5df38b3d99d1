@@ -6,6 +6,7 @@
     { "name": "Book a visit", "path": "/#/book/1" },
     { "name": "Minutes", "path": "/#/minutes" },
     { "name": "Front desk", "path": "/#/staff" },
-    { "name": "Status", "path": "/#/status" }
+    { "name": "Status", "path": "/#/status" },
+    { "name": "Jobs", "path": "/#/jobs" }
   ]
 }

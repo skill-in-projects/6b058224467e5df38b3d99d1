@@ -9,6 +9,7 @@ import Booked from './pages/Booked.jsx'
 import Manage from './pages/Manage.jsx'
 import Staff, { StaffStatus } from './pages/Staff.jsx'
 import Minutes from './pages/Minutes.jsx'
+import Jobs from './pages/Jobs.jsx'
 
 // HashRouter: the app is served from a sub-path on GitHub Pages, where a reload of /book/1 would otherwise 404.
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/staff" element={<Staff />} />
             <Route path="/status" element={<StaffStatus />} />
             <Route path="/minutes" element={<Minutes />} />
+            <Route path="/jobs" element={<Jobs />} />
             <Route path="*" element={<div className="page"><h1>Page not found</h1><Link to="/">Go to the clinic</Link></div>} />
           </Routes>
         </main>
