@@ -7,10 +7,14 @@ const STATUS_LABEL = { queued: 'Waiting', done: 'Done', failed: 'Failed after 5 
 export default function Jobs() {
   const [jobs, setJobs] = useState(null)
   const [error, setError] = useState(null)
+  const [checkedAt, setCheckedAt] = useState(null)
 
   const load = useCallback(() => {
     setError(null)
-    api.jobs().then(setJobs).catch(setError)
+    api.jobs().then((list) => {
+      setJobs(list)
+      setCheckedAt(new Date())
+    }).catch(setError)
   }, [])
 
   useEffect(load, [load])
@@ -41,6 +45,7 @@ export default function Jobs() {
         </table>
       )}
       <button type="button" onClick={load}>Refresh</button>
+      {checkedAt && <p>Last checked: {checkedAt.toLocaleTimeString()}</p>}
     </div>
   )
 }
