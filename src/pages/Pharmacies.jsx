@@ -52,7 +52,7 @@ export default function Pharmacies() {
           <li key={`${p.name}|${p.address}`}>
             <strong>{p.name}</strong>
             <div>{p.address}</div>
-            <span className="muted small">{distanceText(p.distanceMeters)}</span>
+            {p.distanceMeters != null && <span className="muted small">{distanceText(p.distanceMeters)}</span>}
           </li>
         ))}
       </ul>
