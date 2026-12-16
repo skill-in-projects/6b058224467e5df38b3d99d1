@@ -26,6 +26,10 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   A job cut off counts its attempt; cut off on its 5th try it is failed. "Run a test job that gets stuck" starts one test job
   (kind test, no booking) that runs 20 seconds, then is taken back; one at a time, finished test jobs are removed when the next starts.
   Kinds: booking confirmation, cancellation note, test (step 3; the user chose: a cancellation note for every cancel, by the patient or the front desk).
+- `/import-check` Old system import check (heading "Old system import check"): paste a visit list (comma-separated text, column
+  names on the first line: patient, phone, date, time, service) and see each row as Ready or Refused with a reason. Made-up
+  sample rows are filled in. Nothing is saved yet. Open to anyone for now because it saves nothing; who may upload the real
+  file is still undecided. Times are checked as clock times only: which time zone a time without one means is still open.
 - `/minutes` Minutes dashboard: booked minutes for one week (Sunday start), with week arrows. Tiles (booked minutes,
   visits, average visit, busiest day), columns per day, bars per practitioner and per service, and a table view
   ("Show as a table") with a small bar chart of minutes per day under the table (the user asked for it there).
@@ -45,6 +49,8 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
 - `GET /api/treatments/search?question=` (public; 3 closest treatments by meaning + a short answer written from them;
   `mode` "words" when Google is paused or unavailable). Table `service_chunks`: one vector per treatment (pgvector, 768).
 - `GET /api/pharmacies` (public; saved list, nearest first, reads the database only), `POST /api/pharmacies/refresh` (asks Google once, uses credits)
+- `POST /api/import/check` (public; body `{ "csv": "..." }`; checks each row of an old-system visit list, saves nothing;
+  returns row, patient, date, time, service, result "Ready" or "Refused", reason)
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise; both answers include `databaseMs` and `checkedAt`)
 
 ## Decisions and conventions

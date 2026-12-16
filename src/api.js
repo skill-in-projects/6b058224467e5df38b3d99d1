@@ -59,4 +59,5 @@ export const api = {
     request(`/api/staff/appointments/${id}/status`, { method: 'POST', body: { status, reason }, staffKey: key }),
   addTimeOff: (key, timeOff) => request('/api/staff/time-off', { method: 'POST', body: timeOff, staffKey: key }),
   deleteTimeOff: (key, id) => request(`/api/staff/time-off/${id}`, { method: 'DELETE', staffKey: key }),
+  checkImport: (csv) => request('/api/import/check', { method: 'POST', body: { csv } }),
 }

@@ -8,6 +8,7 @@
     { "name": "Minutes", "path": "/#/minutes" },
     { "name": "Front desk", "path": "/#/staff" },
     { "name": "Status", "path": "/#/status" },
-    { "name": "Jobs", "path": "/#/jobs" }
+    { "name": "Jobs", "path": "/#/jobs" },
+    { "name": "Import check", "path": "/#/import-check" }
   ]
 }
