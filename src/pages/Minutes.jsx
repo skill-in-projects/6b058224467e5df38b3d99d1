@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { addDays, formatDay, formatDuration } from '../lib/format.js'
 import { useClinic } from '../clinicContext.js'
+import AskBookings from '../components/AskBookings.jsx'
 
 const TICK_STEPS = [15, 30, 60, 120, 180, 240, 360, 480, 720, 1440]
 const VISIT_STEPS = [1, 2, 5, 10, 25, 50, 100]
@@ -111,6 +112,8 @@ export default function Minutes() {
           )}
         </>
       )}
+
+      <AskBookings />
     </div>
   )
 }

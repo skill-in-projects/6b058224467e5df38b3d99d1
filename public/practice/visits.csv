@@ -1,0 +1,13 @@
+id,service,practitioner,date,time,minutes,status
+1,Vaccination,Nurse Amit,2026-12-20,09:00,15,booked
+2,Vaccination,Nurse Amit,2026-12-20,09:15,15,cancelled
+3,General checkup,Dr. Levi,2026-12-20,10:00,30,booked
+4,Vaccination,Nurse Amit,2026-12-21,09:00,15,booked
+5,Vaccination,Nurse Amit,2026-12-22,09:30,15,cancelled
+6,General checkup,Dr. Haddad,2026-12-22,11:00,30,booked
+7,Physiotherapy,Dr. Levi,2026-12-23,14:00,45,booked
+8,Vaccination,Nurse Amit,2026-12-24,09:00,15,booked
+9,General checkup,Dr. Levi,2026-12-24,10:30,30,cancelled
+10,Vaccination,Nurse Amit,2026-12-27,09:00,15,booked
+11,General checkup,Dr. Haddad,2026-12-27,10:00,30,booked
+12,Physiotherapy,Dr. Haddad,2026-12-27,13:00,45,booked

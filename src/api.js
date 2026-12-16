@@ -60,4 +60,7 @@ export const api = {
   addTimeOff: (key, timeOff) => request('/api/staff/time-off', { method: 'POST', body: timeOff, staffKey: key }),
   deleteTimeOff: (key, id) => request(`/api/staff/time-off/${id}`, { method: 'DELETE', staffKey: key }),
   checkImport: (csv) => request('/api/import/check', { method: 'POST', body: { csv } }),
+  loadPracticeVisits: (visits) => request('/api/practice/bookings/load', { method: 'POST', body: { visits } }),
+  clearPracticeVisits: () => request('/api/practice/bookings/clear', { method: 'POST' }),
+  askBookings: (question) => request('/api/practice/bookings/ask', { method: 'POST', body: { question } }),
 }

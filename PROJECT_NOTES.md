@@ -39,6 +39,11 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   under it (the user asked to "add a linear graph to the vaccination table"; no such table existed, so both were added
   here as an assumption).
   Open without the staff key because it shows totals only (no patient details). Linked from the header.
+  At the bottom, "Ask about bookings" (practice data only, for the Job tip "Semantic layer for Text2SQL", Team8 task):
+  loads the made-up visits (public/practice/visits.csv) into table `practice_visits`, then Gemini writes one SELECT for a
+  typed or listed question (questions in public/practice/questions.csv); it runs read-only, max 100 rows, and the page shows
+  the rows and the query. "Start over" empties only `practice_visits`. Easy version: no rules for "visits", "next week" or
+  cancelled rows yet (the user decides these).
 
 ## API
 - `GET /api/clinic`, `/api/services`, `/api/practitioners?serviceId`
@@ -53,6 +58,8 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
 - `GET /api/pharmacies` (public; saved list, nearest first, reads the database only), `POST /api/pharmacies/refresh` (asks Google once, uses credits)
 - `POST /api/import/check` (public; body `{ "csv": "..." }`; checks each row of an old-system visit list, saves nothing;
   returns row, patient, date, time, service, result "Ready" or "Refused", reason)
+- `POST /api/practice/bookings/load` (body `{ "visits": [...] }`, replaces the practice visits), `POST .../clear`,
+  `POST .../ask` (body `{ "question" }`; returns status answered / unclear / failed / paused, with columns, rows and the sql)
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise; both answers include `databaseMs` and `checkedAt`)
 
 ## Decisions and conventions
