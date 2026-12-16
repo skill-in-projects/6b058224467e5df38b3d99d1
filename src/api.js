@@ -49,6 +49,8 @@ export const api = {
     request(`/api/appointments/manage/${encodeURIComponent(token)}/reschedule`, { method: 'POST', body: { startsAt } }),
   minutes: (from, days = 7) => request(`/api/stats/minutes?${query({ from, days })}`),
   searchTreatments: (question) => request(`/api/treatments/search?${query({ question })}`),
+  pharmacies: () => request('/api/pharmacies'),
+  refreshPharmacies: () => request('/api/pharmacies/refresh', { method: 'POST' }),
   staffDay: (key, date) => request(`/api/staff/day?${query({ date })}`, { staffKey: key }),
   jobs: () => request('/api/jobs'),
   startStuckTest: () => request('/api/jobs/test-stuck', { method: 'POST' }),

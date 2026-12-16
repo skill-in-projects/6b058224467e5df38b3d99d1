@@ -29,6 +29,7 @@ export default function Booked() {
           </button>
         </div>
       </div>
+      <Link to="/pharmacies">Pharmacies nearby</Link>
       <Link to="/">Book something else</Link>
     </div>
   )

@@ -12,6 +12,12 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   opens a row of emoji buttons that insert into the note (the user asked for "smiley buttons"; placement was assumed).
 - `/booked` Confirmation with the manage link (shown once).
 - `/manage/:token` Move or cancel a visit.
+- `/pharmacies` Pharmacies nearby (heading "Pharmacies nearby"): name, address and distance from the clinic, nearest first,
+  with "Last updated" time. Public. Linked from the Booked screen. "Update the list" asks Google Places once (pharmacy search
+  within 2 km of the clinic) and replaces the saved list in one transaction; permanently closed or unnamed/unlocated results are
+  skipped; pharmacies Google no longer lists are removed. If Google is paused or fails, the last saved list stays on screen.
+  Table `nearby_pharmacies` (one row per Google place id). The clinic's location (Clinic: Latitude, Longitude in the
+  settings file) is a SAMPLE point in central Tel Aviv until the real address is given.
 - `/staff` Front desk day view. Needs the staff key (X-Staff-Key header vs the CLINIC_STAFF_KEY variable).
   The variable is not set in this workspace, so this page answers "The staff key is not set up on the server yet".
 - `/jobs` Background jobs (heading "Background jobs"): the 50 newest jobs with kind, status, attempts, next try and last error. Open without the
@@ -38,6 +44,7 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   `serviceDays` holds each service's own minutes and visits per day, used by the Vaccination line graph)
 - `GET /api/treatments/search?question=` (public; 3 closest treatments by meaning + a short answer written from them;
   `mode` "words" when Google is paused or unavailable). Table `service_chunks`: one vector per treatment (pgvector, 768).
+- `GET /api/pharmacies` (public; saved list, nearest first, reads the database only), `POST /api/pharmacies/refresh` (asks Google once, uses credits)
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise; both answers include `databaseMs` and `checkedAt`)
 
 ## Decisions and conventions
