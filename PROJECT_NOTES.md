@@ -29,7 +29,9 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
 - `/import-check` Old system import check (heading "Old system import check"): paste a visit list (comma-separated text, column
   names on the first line: patient, phone, date, time, service) and see each row as Ready or Refused with a reason. Made-up
   sample rows are filled in. Nothing is saved yet. Open to anyone for now because it saves nothing; who may upload the real
-  file is still undecided. Times are checked as clock times only: which time zone a time without one means is still open.
+  file is still undecided. Times with no time zone are read on the clinic's clock (Asia/Jerusalem). A time that does not exist
+  on a clock-change day, or happens twice on it, is refused with a reason so the desk can check it (the user chose this).
+  Duplicates (the same visit in two uploads) are not handled yet.
 - `/minutes` Minutes dashboard: booked minutes for one week (Sunday start), with week arrows. Tiles (booked minutes,
   visits, average visit, busiest day), columns per day, bars per practitioner and per service, and a table view
   ("Show as a table") with a small bar chart of minutes per day under the table (the user asked for it there).

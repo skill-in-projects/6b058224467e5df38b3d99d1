@@ -8,7 +8,9 @@ Test Patient Two,050 000 0002,2026-12-20,25:70,General consultation
 Test Patient Three,050 000 0003,2026-13-40,11:00,General consultation
 Test Patient Four,,2026-12-21,09:30,Physiotherapy session
 Test Patient Five,050 000 0005,2026-12-21,09:30,Unknown service
-Test Patient Six,050 000 0006,2026-12-21,14:15,Physiotherapy session`
+Test Patient Six,050 000 0006,2026-12-21,14:15,Physiotherapy session
+Test Patient Seven,050 000 0007,2026-03-27,02:30,General consultation
+Test Patient Eight,050 000 0008,2026-10-25,01:30,General consultation`
 
 /** Checks a pasted visit list row by row. Nothing is saved yet. */
 export default function ImportCheck() {
