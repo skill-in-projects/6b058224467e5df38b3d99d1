@@ -18,6 +18,11 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   skipped; pharmacies Google no longer lists are removed. If Google is paused or fails, the last saved list stays on screen.
   Table `nearby_pharmacies` (one row per Google place id). The clinic's location (Clinic: Latitude, Longitude in the
   settings file) is a SAMPLE point in central Tel Aviv until the real address is given.
+- `/help` Help page editor (practice, RAG step 2, chunking): one made-up Refunds page (public/practice text, saved once into
+  `help_pages`). "Save and cut" cuts the text into pieces (`help_chunks`: one row per piece, vector 768) and shows them;
+  the way to cut is a setting (only "One piece per paragraph" so far; the user is choosing the others). "Test a question"
+  finds the single closest saved piece; word matching when smart search is paused. Vectors are made on save and on the
+  first test after a save, never on page load.
 - `/staff` Front desk day view. Needs the staff key (X-Staff-Key header vs the CLINIC_STAFF_KEY variable).
   The variable is not set in this workspace, so this page answers "The staff key is not set up on the server yet".
 - `/jobs` Background jobs (heading "Background jobs"): the 50 newest jobs with kind, status, attempts, next try and last error. Open without the
@@ -60,6 +65,8 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   returns row, patient, date, time, service, result "Ready" or "Refused", reason)
 - `POST /api/practice/bookings/load` (body `{ "visits": [...] }`, replaces the practice visits), `POST .../clear`,
   `POST .../ask` (body `{ "question" }`; returns status answered / unclear / failed / paused, with columns, rows and the sql)
+- `GET /api/help/page` (practice help page with its pieces), `PUT /api/help/page` (body `{ body, cutMode }`; saves and cuts),
+  `GET /api/help/search?question=` (best single piece; mode "meaning" or "words")
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise; both answers include `databaseMs` and `checkedAt`)
 
 ## Decisions and conventions

@@ -9,6 +9,7 @@
     { "name": "Front desk", "path": "/#/staff" },
     { "name": "Status", "path": "/#/status" },
     { "name": "Jobs", "path": "/#/jobs" },
-    { "name": "Import check", "path": "/#/import-check" }
+    { "name": "Import check", "path": "/#/import-check" },
+    { "name": "Help page editor", "path": "/#/help" }
   ]
 }
