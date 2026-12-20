@@ -37,6 +37,11 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   file is still undecided. Times with no time zone are read on the clinic's clock (Asia/Jerusalem). A time that does not exist
   on a clock-change day, or happens twice on it, is refused with a reason so the desk can check it (the user chose this).
   Duplicates (the same visit in two uploads) are not handled yet.
+- `/supplier-stock` Supplier stock import (heading "Supplier stock import"; data pipelines step 1, practice data). Upload or paste a
+  supplier stock CSV (columns sku, name, qty, unit_price, currency). Every row lands in `supplier_stock_staging` with status
+  loaded or kept_aside and a reason. Loaded rows update `inventory_items` by SKU (exact match, so "nw-1005" is a new item).
+  Kept aside list shows the newest import's rows. Plain type checks only so far: the user decides which problems refuse a row,
+  load it with a warning, or stop the whole file. Practice inventory (10 rows) is saved once when `inventory_items` is empty.
 - `/minutes` Minutes dashboard: booked minutes for one week (Sunday start), with week arrows. Tiles (booked minutes,
   visits, average visit, busiest day), columns per day, bars per practitioner and per service, and a table view
   ("Show as a table") with a small bar chart of minutes per day under the table (the user asked for it there).
@@ -67,6 +72,8 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   `POST .../ask` (body `{ "question" }`; returns status answered / unclear / failed / paused, with columns, rows and the sql)
 - `GET /api/help/page` (practice help page with its pieces), `PUT /api/help/page` (body `{ body, cutMode }`; saves and cuts),
   `GET /api/help/search?question=` (best single piece; mode "meaning" or "words")
+- `GET /api/supplier-stock/state` (public; inventory items and rows kept aside by the newest import), `POST /api/supplier-stock/import`
+  (public; body `{ "csv": "..." }`; returns `loaded` and `keptAside` counts; bad header or empty file is a bad_header error)
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise; both answers include `databaseMs` and `checkedAt`)
 
 ## Decisions and conventions

@@ -10,6 +10,7 @@
     { "name": "Status", "path": "/#/status" },
     { "name": "Jobs", "path": "/#/jobs" },
     { "name": "Import check", "path": "/#/import-check" },
-    { "name": "Help page editor", "path": "/#/help" }
+    { "name": "Help page editor", "path": "/#/help" },
+    { "name": "Supplier stock", "path": "/#/supplier-stock" }
   ]
 }

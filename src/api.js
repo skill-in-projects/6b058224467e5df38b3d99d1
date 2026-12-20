@@ -66,4 +66,6 @@ export const api = {
   loadPracticeVisits: (visits) => request('/api/practice/bookings/load', { method: 'POST', body: { visits } }),
   clearPracticeVisits: () => request('/api/practice/bookings/clear', { method: 'POST' }),
   askBookings: (question) => request('/api/practice/bookings/ask', { method: 'POST', body: { question } }),
+  supplierStockState: () => request('/api/supplier-stock/state'),
+  importSupplierStock: (csv) => request('/api/supplier-stock/import', { method: 'POST', body: { csv } }),
 }
