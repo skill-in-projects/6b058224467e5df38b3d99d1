@@ -71,4 +71,7 @@ export const api = {
   serviceMapState: () => request('/api/service-map/state'),
   replayServiceMap: () => request('/api/service-map/replay', { method: 'POST' }),
   placeServiceMapOrder: (order) => request('/api/service-map/orders', { method: 'POST', body: order }),
+  orderQueueState: () => request('/api/order-queue/state'),
+  replayOrderQueue: () => request('/api/order-queue/replay', { method: 'POST' }),
+  placeOrderQueueOrder: (order) => request('/api/order-queue/orders', { method: 'POST', body: order }),
 }

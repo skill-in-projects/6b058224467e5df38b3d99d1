@@ -49,6 +49,14 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   count after. Tables `sm_stock_items`, `sm_orders`, `sm_payments`, `sm_trace`. First version: Inventory takes the stock
   reservation (the default, not yet decided); the user is asked whether Inventory or Orders should own reservations.
   No lock on stock, so the two last-unit orders can both be saved (stock goes to -1); the user decides how to stop it.
+- `/checkout` Checkout (heading "Checkout"; message queues step 1, Order Relay, practice data). Order Relay is a made-up shop.
+  "Replay the practice orders" (8 orders: Blue Mug, Oak Tray, Linen Apron) and an order form. Every step runs inside the
+  checkout request, so "Customer waited" adds up the practice timings (reserve stock 0.2 s, charge, confirmation, warehouse).
+  The test payment provider is labelled as a test; no real card is charged; nothing really waits. Tables `oq_stock`,
+  `oq_orders`. The user decides which steps wait in the queue (not yet decided).
+- `/queue` Queue (heading "Queue"): the jobs (waiting, running, done, failed) and each order's customer wait. Table `oq_jobs`,
+  read by a background worker (`OrderQueueWorker`) that claims one waiting job at a time with FOR UPDATE SKIP LOCKED. Empty
+  until a step is moved to the queue.
 - `/minutes` Minutes dashboard: booked minutes for one week (Sunday start), with week arrows. Tiles (booked minutes,
   visits, average visit, busiest day), columns per day, bars per practitioner and per service, and a table view
   ("Show as a table") with a small bar chart of minutes per day under the table (the user asked for it there).
@@ -83,6 +91,8 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   (public; body `{ "csv": "..." }`; returns `loaded` and `keptAside` counts; bad header or empty file is a bad_header error)
 - `GET /api/service-map/state` (public; stock counts, orders with their trace), `POST /api/service-map/replay` (starts over, sends the
   practice orders), `POST /api/service-map/orders` (body `{ customer, sku, quantity }`; places one order)
+- `GET /api/order-queue/state` (public; stock, orders with customer wait, newest 50 jobs), `POST /api/order-queue/replay`
+  (starts over, places the 8 practice orders), `POST /api/order-queue/orders` (body `{ sku, quantity }`; places one order)
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise; both answers include `databaseMs` and `checkedAt`)
 
 ## Decisions and conventions
