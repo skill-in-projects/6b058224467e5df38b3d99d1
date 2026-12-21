@@ -70,6 +70,15 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   the rows and the query. "Start over" empties only `practice_visits`. Easy version: no rules for "visits", "next week" or
   cancelled rows yet (the user decides these).
 
+- `/upload` Upload (heading "Upload"; data pipelines step 1, Validation at the door, practice data). Drop or paste a supplier CSV
+  (sku, name, warehouse, quantity, unit_price). Each row lands in `stock_staging`. Plain checks: sku filled in, quantity a whole
+  number (optional minus), unit_price a plain number (digits, optional dot). Passing rows upsert `stock_inventory` by SKU (a SKU not in
+  the catalog is added as a new item, not warned about yet). Failing rows go to `stock_rejects` with a reason. Shows loaded and
+  rejected counts and the rejected rows. The user has not decided yet which problems reject, warn or pass (negative quantity, zero
+  price, not in catalog, a comma in a number). Catalog `stock_catalog` and the first inventory are practice data, saved once.
+- `/shop-stock` Shop stock (heading "Shop stock"): the items with warehouse, quantity, unit price, "In catalog" and the counts
+  (items, units, stock value). Linked from Upload. Old `/supplier-stock` page is a separate earlier practice and is unchanged.
+
 ## API
 - `GET /api/clinic`, `/api/services`, `/api/practitioners?serviceId`
 - `GET /api/availability/days`, `GET /api/availability`
@@ -93,6 +102,8 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   practice orders), `POST /api/service-map/orders` (body `{ customer, sku, quantity }`; places one order)
 - `GET /api/order-queue/state` (public; stock, orders with customer wait, newest 50 jobs), `POST /api/order-queue/replay`
   (starts over, places the 8 practice orders), `POST /api/order-queue/orders` (body `{ sku, quantity }`; places one order)
+- `GET /api/shop-stock/state` (public; inventory with "in catalog" per SKU, and the newest upload's loaded/rejected counts and rejected rows),
+  `POST /api/shop-stock/upload` (public; body `{ "csv": "..." }`; header must be sku,name,warehouse,quantity,unit_price)
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise; both answers include `databaseMs` and `checkedAt`)
 
 ## Decisions and conventions

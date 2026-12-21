@@ -14,6 +14,8 @@
     { "name": "Supplier stock", "path": "/#/supplier-stock" },
     { "name": "Service map", "path": "/#/service-map" },
     { "name": "Checkout", "path": "/#/checkout" },
-    { "name": "Queue", "path": "/#/queue" }
+    { "name": "Queue", "path": "/#/queue" },
+    { "name": "Upload", "path": "/#/upload" },
+    { "name": "Shop stock", "path": "/#/shop-stock" }
   ]
 }

@@ -17,6 +17,8 @@ import SupplierStock from './pages/SupplierStock.jsx'
 import ServiceMap from './pages/ServiceMap.jsx'
 import Checkout from './pages/Checkout.jsx'
 import Queue from './pages/Queue.jsx'
+import StockUpload from './pages/StockUpload.jsx'
+import ShopStock from './pages/ShopStock.jsx'
 
 // HashRouter: the app is served from a sub-path on GitHub Pages, where a reload of /book/1 would otherwise 404.
 export default function App() {
@@ -51,6 +53,8 @@ export default function App() {
             <Route path="/service-map" element={<ServiceMap />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/queue" element={<Queue />} />
+            <Route path="/upload" element={<StockUpload />} />
+            <Route path="/shop-stock" element={<ShopStock />} />
             <Route path="*" element={<div className="page"><h1>Page not found</h1><Link to="/">Go to the clinic</Link></div>} />
           </Routes>
         </main>
