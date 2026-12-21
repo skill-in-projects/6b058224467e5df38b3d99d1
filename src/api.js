@@ -68,4 +68,7 @@ export const api = {
   askBookings: (question) => request('/api/practice/bookings/ask', { method: 'POST', body: { question } }),
   supplierStockState: () => request('/api/supplier-stock/state'),
   importSupplierStock: (csv) => request('/api/supplier-stock/import', { method: 'POST', body: { csv } }),
+  serviceMapState: () => request('/api/service-map/state'),
+  replayServiceMap: () => request('/api/service-map/replay', { method: 'POST' }),
+  placeServiceMapOrder: (order) => request('/api/service-map/orders', { method: 'POST', body: order }),
 }

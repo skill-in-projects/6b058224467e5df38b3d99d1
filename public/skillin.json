@@ -11,6 +11,7 @@
     { "name": "Jobs", "path": "/#/jobs" },
     { "name": "Import check", "path": "/#/import-check" },
     { "name": "Help page editor", "path": "/#/help" },
-    { "name": "Supplier stock", "path": "/#/supplier-stock" }
+    { "name": "Supplier stock", "path": "/#/supplier-stock" },
+    { "name": "Service map", "path": "/#/service-map" }
   ]
 }

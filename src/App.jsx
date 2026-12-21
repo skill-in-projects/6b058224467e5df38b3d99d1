@@ -14,6 +14,7 @@ import Pharmacies from './pages/Pharmacies.jsx'
 import ImportCheck from './pages/ImportCheck.jsx'
 import HelpPages from './pages/HelpPages.jsx'
 import SupplierStock from './pages/SupplierStock.jsx'
+import ServiceMap from './pages/ServiceMap.jsx'
 
 // HashRouter: the app is served from a sub-path on GitHub Pages, where a reload of /book/1 would otherwise 404.
 export default function App() {
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/import-check" element={<ImportCheck />} />
             <Route path="/help" element={<HelpPages />} />
             <Route path="/supplier-stock" element={<SupplierStock />} />
+            <Route path="/service-map" element={<ServiceMap />} />
             <Route path="*" element={<div className="page"><h1>Page not found</h1><Link to="/">Go to the clinic</Link></div>} />
           </Routes>
         </main>

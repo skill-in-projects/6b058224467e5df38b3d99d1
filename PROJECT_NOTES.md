@@ -42,6 +42,13 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   loaded or kept_aside and a reason. Loaded rows update `inventory_items` by SKU (exact match, so "nw-1005" is a new item).
   Kept aside list shows the newest import's rows. Plain type checks only so far: the user decides which problems refuse a row,
   load it with a warning, or stop the whole file. Practice inventory (10 rows) is saved once when `inventory_items` is empty.
+- `/service-map` Service map (heading "Service map"; microservices step 1, practice data). Three boxes: Orders (owns the order
+  list), Inventory (owns the stock counts), Payments (owns the payments). An order form (customer, item, quantity) and
+  "Replay the practice orders" (starts over, then sends the 5 practice orders in batches; O-104 and O-105 are sent together, so
+  both stock checks run before either is saved). Each order shows its trace: each service called, in order, with the stock
+  count after. Tables `sm_stock_items`, `sm_orders`, `sm_payments`, `sm_trace`. First version: Inventory takes the stock
+  reservation (the default, not yet decided); the user is asked whether Inventory or Orders should own reservations.
+  No lock on stock, so the two last-unit orders can both be saved (stock goes to -1); the user decides how to stop it.
 - `/minutes` Minutes dashboard: booked minutes for one week (Sunday start), with week arrows. Tiles (booked minutes,
   visits, average visit, busiest day), columns per day, bars per practitioner and per service, and a table view
   ("Show as a table") with a small bar chart of minutes per day under the table (the user asked for it there).
@@ -74,6 +81,8 @@ Staff use a front desk day view. Times are shown in the clinic's time zone (Asia
   `GET /api/help/search?question=` (best single piece; mode "meaning" or "words")
 - `GET /api/supplier-stock/state` (public; inventory items and rows kept aside by the newest import), `POST /api/supplier-stock/import`
   (public; body `{ "csv": "..." }`; returns `loaded` and `keptAside` counts; bad header or empty file is a bad_header error)
+- `GET /api/service-map/state` (public; stock counts, orders with their trace), `POST /api/service-map/replay` (starts over, sends the
+  practice orders), `POST /api/service-map/orders` (body `{ customer, sku, quantity }`; places one order)
 - `GET /health` (app is running), `GET /ready` (database answers `SELECT 1` within 2 seconds; 503 `not_ready` otherwise; both answers include `databaseMs` and `checkedAt`)
 
 ## Decisions and conventions
